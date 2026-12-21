@@ -447,65 +447,86 @@
 
 // }
 
-#include<iostream>
+// #include<iostream>
 
-using namespace std;
+// using namespace std;
 
-class Node {
+// class Node {
 
-    public:
-        int data;
-        Node* next;
+//     public:
+//         int data;
+//         Node* next;
 
-        Node( int v ) {
+//         Node( int v ) {
 
-            data = v;
-            next = NULL;
+//             data = v;
+//             next = NULL;
 
-        }
-};
+//         }
+// };
 
-void printLL(Node* Head) {
-    Node *temp = Head;
+// void printLL(Node* Head) {
+//     Node *temp = Head;
 
-    while (temp)
-    {
-        cout <<  temp->data << " ";
+//     while (temp)
+//     {
+//         cout <<  temp->data << " ";
 
-        temp = temp->next;
+//         temp = temp->next;
 
-    }
-}
+//     }
+// }
+
+// void deleteNode( Node *curr, int x , Node *prev) {
+
+//     if( x == 1 ) {
+
+//         prev->next = curr->next;
+
+//         delete curr;
+
+//         return;
+
+//     }
+
+//     return deleteNode(curr->next, x--, curr);
+
+// }
 
 
 
-int main () {
+// int main () {
 
-    int arr[] = { 1, 2, 3, 4, 5 };
+//     int arr[] = { 1, 2, 3, 4, 5 };
 
-    Node * Head = NULL;
+//     Node * Head = NULL;
 
-    for ( int i = 0; i < 5; i++ ) {
+//     for ( int i = 0; i < 5; i++ ) {
 
-        if ( Head == NULL ) {
+//         if ( Head == NULL ) {
 
-            Head = new Node(arr[i]);
+//             Head = new Node(arr[i]);
 
-        }
+//         }
 
-        else {
+//         else {
 
-            Node * temp = new Node(arr[i]);
+//             Node * temp = new Node(arr[i]);
 
-            temp->next = Head;
+//             temp->next = Head;
 
-            Head = temp;
+//             Head = temp;
 
-        }
+//         }
  
 
         
-    }
+//     }
+
+//     Node *curr = Head;
+//     Node *prev = NULL;
+
+//     deleteNode(curr, 3, prev);
 
     // delete a first Node;
 
@@ -584,8 +605,8 @@ int main () {
     // }
     
 
-    printLL(Head);
+//     printLL(Head);
 
-    return 0;
+//     return 0;
 
-}
+// }
