@@ -467,14 +467,20 @@ class Node {
 
 void printLL(Node* Head) {
     Node *temp = Head;
+    int count = 0;
 
     while (temp)
     {
+        count++;
         cout <<  temp->data << " ";
 
         temp = temp->next;
 
     }
+
+    cout << count;
+
+    cout << count / 2;
 }
 
 Node * Reverse(Node *curr, Node *prev) {
@@ -513,7 +519,7 @@ void deleteNode( Node *curr, int x , Node *prev) {
 
 int main () {
 
-    int arr[] = { 1, 2, 3, 4, 5 };
+    int arr[] = { 1, 2, 3, 4, 5, 6 };
 
     Node * Head = NULL;
 
@@ -539,7 +545,7 @@ int main () {
         
     }
 
-    Head = Reverse(Head, NULL);
+    // Head = Reverse(Head, NULL);
 
 
     // reverse the linked list;
