@@ -477,6 +477,22 @@ void printLL(Node* Head) {
     }
 }
 
+Node * Reverse(Node *curr, Node *prev) {
+
+    if( curr == NULL ) {
+
+        return prev;
+
+    };
+
+    Node *fut = curr->next;
+
+    curr->next = prev;
+
+    return Reverse(fut, curr);
+
+};
+
 void deleteNode( Node *curr, int x , Node *prev) {
 
     if( x == 1 ) {
@@ -523,23 +539,26 @@ int main () {
         
     }
 
+    Head = Reverse(Head, NULL);
+
+
     // reverse the linked list;
 
-    Node *curr = Head;
-    Node *prev = NULL;
-    Node *fut = NULL;
+    // Node *curr = Head;
+    // Node *prev = NULL;
+    // Node *fut = NULL;
 
-    while (curr)
-    {
+    // while (curr)
+    // {
         
-        fut = curr->next;
-        curr->next = prev;
-        prev = curr;
-        curr = fut;
+    //     fut = curr->next;
+    //     curr->next = prev;
+    //     prev = curr;
+    //     curr = fut;
 
-    }
+    // }
 
-    Head = prev;
+    // Head = prev;
     
 
     // Node *curr = Head;
