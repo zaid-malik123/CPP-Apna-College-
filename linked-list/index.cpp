@@ -467,20 +467,17 @@ class Node {
 
 void printLL(Node* Head) {
     Node *temp = Head;
-    int count = 0;
 
     while (temp)
     {
-        count++;
+    
         cout <<  temp->data << " ";
 
         temp = temp->next;
 
     }
 
-    cout << count;
-
-    cout << count / 2;
+    
 }
 
 Node * Reverse(Node *curr, Node *prev) {
@@ -517,14 +514,15 @@ void deleteNode( Node *curr, int x , Node *prev) {
 
 
 
+
+
 int main () {
 
-    int arr[] = { 1, 2, 3, 4, 5, 6 };
+    int arr[] = { 1, 2, 3, 3, 2, 1 };
 
     Node * Head = NULL;
 
-    for ( int i = 0; i < 5; i++ ) {
-
+    for ( int i = 0; i < 6; i++ ) {
         if ( Head == NULL ) {
 
             Head = new Node(arr[i]);
@@ -544,6 +542,47 @@ int main () {
 
         
     }
+
+    vector<int> ans;
+
+    Node *temp = Head;
+
+    while (temp)
+    {
+        ans.push_back(temp->data);
+
+        temp = temp->next;
+        /* code */
+    }
+
+    int start = 0;
+    int end = ans.size() - 1;
+    bool isPalindrome = false;
+
+    while ( start < end )
+    {
+        /* code */
+
+        if ( ans[start] == ans[end] ) {
+
+            start++, end--;
+
+
+        }
+
+        else {
+
+            isPalindrome = false;
+
+            break; 
+
+        }
+
+        isPalindrome = true;
+
+    }
+    
+    cout << "Is Palindrom the Linked List " << isPalindrome << endl;
 
     // Head = Reverse(Head, NULL);
 
@@ -650,6 +689,8 @@ int main () {
     
 
     printLL(Head);
+
+    cout << endl;
 
     return 0;
 
