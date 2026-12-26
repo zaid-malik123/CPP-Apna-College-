@@ -17,6 +17,20 @@ class Node {
     }
 };
 
+Node * createDoublyLL( int arr[], int n, int i, Node *back) {
+
+    if ( i == n ) return NULL;
+
+    Node *temp = new Node(arr[i]);
+
+    temp->prev = back;
+
+    temp->next = createDoublyLL(arr, n, i+1, temp);
+
+    return temp;
+
+};
+
 void printLL( Node *Head ) {
 
 
@@ -37,35 +51,9 @@ int main() {
 
     int n = 5;
 
-    Node *head = NULL, *tail = NULL;
+    Node *head = NULL;
 
-
-
-    for ( int i = 0; i < n; i++ ) {
-
-
-        if ( head == NULL ) {
-
-            head = new Node(arr[i]);
-            tail = head;
-
-        }
-
-        else {
-
-            Node *temp = new Node(arr[i]);
-
-            tail->next = temp;
-
-            temp->prev = tail;
-
-            tail = temp;
-
-
-        }
-
-
-    }
+    head = createDoublyLL(arr, n, 0, NULL);
 
     printLL(head);
 
