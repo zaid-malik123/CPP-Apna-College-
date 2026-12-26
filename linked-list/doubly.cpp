@@ -37,7 +37,7 @@ int main() {
 
     int n = 5;
 
-    Node *head = NULL;
+    Node *head = NULL, *tail = NULL;
 
 
 
@@ -47,22 +47,19 @@ int main() {
         if ( head == NULL ) {
 
             head = new Node(arr[i]);
+            tail = head;
 
         }
 
         else {
 
-            Node *curr = head;
-
-            while(curr->next != NULL) {
-                curr = curr->next;
-            }
-
             Node *temp = new Node(arr[i]);
 
-            curr->next = temp;
+            tail->next = temp;
 
-            temp->prev =  curr;
+            temp->prev = tail;
+
+            tail = temp;
 
 
         }
