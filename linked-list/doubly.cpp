@@ -1,143 +1,288 @@
-#include <iostream>
-using namespace std;
+// // #include <iostream>
+// // using namespace std;
 
-class Node
-{
+// // class Node
+// // {
 
-public:
-    int data;
-    Node *next;
-    Node *prev;
+// // public:
+// //     int data;
+// //     Node *next;
+// //     Node *prev;
 
-    Node(int val)
-    {
+// //     Node(int val)
+// //     {
 
-        data = val;
-        next = NULL;
-        prev = NULL;
-    }
-};
+// //         data = val;
+// //         next = NULL;
+// //         prev = NULL;
+// //     }
+// // };
 
-Node *createDoublyLLAtTheEnd(int arr[], int n, int i, Node *back)
-{
+// // Node *createDoublyLLAtTheEnd(int arr[], int n, int i, Node *back)
+// // {
 
-    if (i == n)
-        return NULL;
+// //     if (i == n)
+// //         return NULL;
 
-    Node *temp = new Node(arr[i]);
+// //     Node *temp = new Node(arr[i]);
 
-    temp->prev = back;
+// //     temp->prev = back;
 
-    temp->next = createDoublyLLAtTheEnd(arr, n, i + 1, temp);
+// //     temp->next = createDoublyLLAtTheEnd(arr, n, i + 1, temp);
 
-    return temp;
-};
+// //     return temp;
+// // };
 
-Node *createDllAtTheFirst(int arr[], int n, int i, Node *back)
-{
+// // Node *createDllAtTheFirst(int arr[], int n, int i, Node *back)
+// // {
 
-    if (i == n)
-    {
+// //     if (i == n)
+// //     {
 
-        return NULL;
-    }
+// //         return NULL;
+// //     }
 
-    Node *temp = new Node(arr[i]);
+// //     Node *temp = new Node(arr[i]);
 
-    temp->next = createDllAtTheFirst(arr, n, i + 1, temp);
+// //     temp->next = createDllAtTheFirst(arr, n, i + 1, temp);
 
-    return temp;
-};
+// //     return temp;
+// // };
 
-void printLL(Node *Head)
-{
+// // void printLL(Node *Head)
+// // {
 
-    while (Head)
-    {
+// //     while (Head)
+// //     {
 
-        cout << Head->data << " ";
+// //         cout << Head->data << " ";
 
-        Head = Head->next;
-    }
-};
+// //         Head = Head->next;
+// //     }
+// // };
 
-int main()
-{
+// // int main()
+// // {
 
-    int arr[] = {1, 2, 3, 4, 5};
+// //     int arr[] = {1, 2, 3, 4, 5};
 
-    int n = 5;
+// //     int n = 5;
 
-    Node *head = NULL;
+// //     Node *head = NULL;
 
-    head = createDoublyLLAtTheEnd(arr, n, 0, NULL);
+// //     head = createDoublyLLAtTheEnd(arr, n, 0, NULL);
 
-    int x = 2;
+// //     int x = 2;
 
-    int val = 4;
+// //     int val = 4;
 
-    if (x == 0)
-    {
+// //     if (x == 0)
+// //     {
 
-        if (head == NULL)
-        {
+// //         if (head == NULL)
+// //         {
 
-            head = new Node(val);
-        }
+// //             head = new Node(val);
+// //         }
 
-        else
-        {
+// //         else
+// //         {
 
-            Node *temp = new Node(val);
+// //             Node *temp = new Node(val);
 
-            temp->next = head;
+// //             temp->next = head;
 
-            head->prev = temp;
+// //             head->prev = temp;
 
-            head = temp;
-        }
-    }
+// //             head = temp;
+// //         }
+// //     }
 
-    else
+// //     else
 
-    {
+// //     {
 
-        Node *curr = head;
+// //         Node *curr = head;
 
-        while (--x)
-        {
+// //         while (--x)
+// //         {
 
-            curr = curr->next;
-            
-        };
+// //             curr = curr->next;
 
-        if (curr->next != NULL)
-        {
+// //         };
 
-            Node *temp = new Node(val);
+// //         if (curr->next != NULL)
+// //         {
 
-            temp->next = curr->next;
+// //             Node *temp = new Node(val);
 
-            temp->prev = curr;
+// //             temp->next = curr->next;
 
-            curr->next = temp;
+// //             temp->prev = curr;
 
-            temp->next->prev = temp;
-        }
+// //             curr->next = temp;
 
-        else
-        {
-            Node *temp = new Node(val);
+// //             temp->next->prev = temp;
+// //         }
 
-            curr->next = temp;
+// //         else
+// //         {
+// //             Node *temp = new Node(val);
 
-            temp->prev = curr;
-        }
-    }
+// //             curr->next = temp;
 
-    printLL(head);
+// //             temp->prev = curr;
+// //         }
+// //     }
 
-    cout << endl;
+// //     printLL(head);
 
-    return 0;
-}
+// //     cout << endl;
+
+// //     return 0;
+// // }
+
+// #include <iostream>
+// using namespace std;
+
+// class Node
+// {
+
+// public:
+//     int data;
+//     Node *next;
+//     Node *prev;
+
+//     Node(int val)
+//     {
+//         data = val;
+//         next = NULL;
+//         prev = NULL;
+//     }
+// };
+
+// Node *createDoublyLLAtTheEnd(int arr[], int n, int i, Node *back)
+// {
+//     if (i == n)
+//         return NULL;
+
+//     Node *temp = new Node(arr[i]);
+
+//     temp->prev = back;
+
+//     temp->next = createDoublyLLAtTheEnd(arr, n, i + 1, temp);
+
+//     return temp;
+// }
+
+// void printLL(Node *Head)
+// {
+
+//     while (Head)
+//     {
+//         cout << Head->data << " ";
+//         Head = Head->next;
+//     }
+// }
+
+// int main()
+// {
+
+//     int arr[] = {1, 2, 3, 4, 5};
+
+//     int n = 5;
+
+//     Node *head = NULL;
+
+//     head = createDoublyLLAtTheEnd(arr, n, 0, NULL);
+
+//     // delete at the first;
+
+//     // if ( head != NULL ) {
+
+//     //     if( head->next == NULL ) {
+//     //         delete head;
+//     //         head = NULL;
+//     //     }
+
+//     //     else {
+
+//     //         Node *temp = head;
+
+//     //         head = head->next;
+
+//     //         head->prev = NULL;
+
+//     //         delete temp;
+
+//     //     }
+//     // }
+
+//     // delete at last;
+
+//     // if ( head!= NULL ) {
+
+//     //     if ( head->next == NULL ) {
+
+//     //         delete head;
+
+//     //         head = NULL;
+
+//     //     }
+
+//     //     else {
+
+//     //         Node *curr = head;
+
+//     //         while (curr->next != NULL)
+//     //         {
+//     //             /* code */
+//     //             curr = curr->next;
+
+//     //         }
+
+//     //         curr->prev->next = NULL;
+
+//     //         delete curr;
+
+//     //     }
+//     // }
+
+//     // delete at the particular index;
+
+//     int pos = 2;
+
+//     if (head != NULL)
+//     {
+
+//         if (head->next == NULL)
+//         {
+
+//             delete head;
+
+//             head = NULL;
+//         }
+
+//         else
+//         {
+
+//             Node *curr = head;
+
+//             while (--pos)
+//             {
+//                 /* code */
+//                 curr = curr->next;
+
+//             }
+
+//             curr->next->prev = curr->prev;
+//             curr->prev->next = curr->next;
+//         }
+//     }
+
+//     printLL(head);
+
+//     cout << endl;
+
+//     return 0;
+// }
