@@ -286,3 +286,91 @@
 
 //     return 0;
 // }
+
+
+#include<iostream>
+
+using namespace std;
+
+class Node
+{
+
+public:
+    int data;
+    Node *next;
+    Node *prev;
+
+    Node(int val)
+    {
+        data = val;
+        next = NULL;
+        prev = NULL;
+    }
+};
+
+Node *createDoublyLLAtTheEnd(int arr[], int n, int i, Node *back)
+{
+    if (i == n)
+        return NULL;
+
+    Node *temp = new Node(arr[i]);
+
+    temp->prev = back;
+
+    temp->next = createDoublyLLAtTheEnd(arr, n, i + 1, temp);
+
+    return temp;
+}
+
+void printLL(Node *Head)
+{
+
+    while (Head)
+    {
+        cout << Head->data << " ";
+        Head = Head->next;
+    }
+}
+
+int main () {
+
+    int arr[] = { 0, 1, 0, 2, 2, 0, 1 };
+    int n = 7;
+
+    Node *Head = NULL;
+
+    Head = createDoublyLLAtTheEnd(arr, n, 0, NULL);
+
+
+    Node *st = Head;
+    Node *end = Head->next;
+
+    
+    while (end->next != NULL)
+    {
+        /* code */
+
+        if ( st->data == end->data ) {
+
+            end = end->next;
+
+        }
+
+        else {
+
+            st->next->data = end->data;
+            st = st->next;
+            end = end->next;
+        }
+    }
+
+    st->next = NULL;
+    
+
+    printLL(Head);
+    
+    cout << endl;
+
+    return 0;
+
+}   
